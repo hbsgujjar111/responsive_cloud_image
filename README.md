@@ -66,7 +66,7 @@ Add the package dependency to your `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  responsive_cloud_image: ^1.2.0
+  responsive_cloud_image: ^1.2.1
 ```
 
 Then run:
@@ -96,7 +96,7 @@ Your app needs permission to reach the network:
 ### 1. Unsplash or Imgix
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:responsive_cloud_image/responsive_cloud_image.dart';
 
 class UnsplashImageExample extends StatelessWidget {
@@ -119,7 +119,7 @@ Supabase image transformations are available on paid plans only. Use the public 
 and authenticated URLs are shown unchanged (see the notes below).
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:responsive_cloud_image/responsive_cloud_image.dart';
 
 class SupabaseImageExample extends StatelessWidget {
@@ -139,7 +139,7 @@ class SupabaseImageExample extends StatelessWidget {
 ### 3. Cloudinary (Path Transformations)
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:responsive_cloud_image/responsive_cloud_image.dart';
 
 class CloudinaryImageExample extends StatelessWidget {
@@ -164,7 +164,7 @@ expects. The callback receives the final size in whole physical pixels. If it re
 throws, the original URL is used.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:responsive_cloud_image/responsive_cloud_image.dart';
 
 class CustomBackendImageExample extends StatelessWidget {
@@ -187,7 +187,7 @@ class CustomBackendImageExample extends StatelessWidget {
 ### 5. Private buckets
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:responsive_cloud_image/responsive_cloud_image.dart';
 
 class PrivateImageExample extends StatelessWidget {
@@ -227,7 +227,7 @@ These are the configurable parameters available on the `ResponsiveCloudImage` wi
 | **`quality`**          | `int?`                                      | `null`                  | Output quality from 1 to 100 requested from the CDN. Ignored by Shopify, custom and generic.                        |
 | **`cacheKey`**         | `String?`                                   | `null`                  | Stable disk-cache identity for signed URLs (native only). Size, fit and quality are added automatically.            |
 | **`customUrlBuilder`** | `String? Function(String, double, double)?` | `null`                  | Custom builder callback. **Required** only if `provider` is `CloudProvider.custom`.                                 |
-| **`placeholder`**      | `Widget?`                                   | `null`                  | Displayed while the image is downloading. Defaults to a themed spinner.                                             |
+| **`placeholder`**      | `Widget?`                                   | `null`                  | Displayed while the image is downloading. Defaults to a neutral box that follows the theme.                         |
 | **`errorWidget`**      | `Widget?`                                   | `null`                  | Displayed if the image fails to load, after the original URL was tried once.                                        |
 | **`httpHeaders`**      | `Map<String, String>?`                      | `null`                  | Headers sent with every image request.                                                                              |
 | **`semanticLabel`**    | `String?`                                   | `null`                  | Text announced by screen readers.                                                                                   |

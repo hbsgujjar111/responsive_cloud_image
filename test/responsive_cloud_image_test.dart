@@ -415,9 +415,16 @@ void main() {
           home: Scaffold(body: SizedBox(width: 100, height: 700, child: shown)),
         ),
       );
-      final icon = tester.widget<Icon>(find.byType(Icon));
-      expect(icon.size, lessThanOrEqualTo(48));
-      expect(icon.size, greaterThanOrEqualTo(16));
+      // The default icon is painted by the package, so find its CustomPaint.
+      final iconFinder = find.byWidgetPredicate(
+        (Widget widget) =>
+            widget is CustomPaint &&
+            widget.painter.runtimeType.toString() == '_NoImagePainter',
+      );
+      final Size iconSize = tester.getSize(iconFinder);
+      expect(iconSize.width, lessThanOrEqualTo(48));
+      expect(iconSize.width, greaterThanOrEqualTo(16));
+      expect(iconSize.height, iconSize.width);
     });
   });
 
@@ -569,6 +576,54 @@ void main() {
               as CachedNetworkImage;
       expect(retry.imageUrl, _unsplash);
       expect(retry.cacheKey, 'photo-1|original');
+    });
+  });
+
+  group('default placeholder and error widget', () {
+    testWidgets('the default placeholder is a plain tinted box', (
+      WidgetTester tester,
+    ) async {
+      await _pump(
+        tester,
+        const SizedBox(
+          width: 100,
+          height: 100,
+          child: ResponsiveCloudImage(imageUrl: _unsplash),
+        ),
+      );
+
+      final context = tester.element(find.byType(CachedNetworkImage));
+      final placeholder = _image(tester).placeholder!(context, _unsplash);
+      expect(placeholder, isA<ColoredBox>());
+    });
+
+    testWidgets('the default error widget does not use a Material icon', (
+      WidgetTester tester,
+    ) async {
+      await _pump(
+        tester,
+        const SizedBox(
+          width: 100,
+          height: 100,
+          child: ResponsiveCloudImage(imageUrl: _unsplash),
+        ),
+      );
+
+      // Generic provider: the URL is not rewritten, so there is no retry and
+      // the error callback returns the default error widget directly.
+      final context = tester.element(find.byType(CachedNetworkImage));
+      final image = _image(tester);
+      final error = image.errorWidget!(context, image.imageUrl, Exception('x'));
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SizedBox(width: 100, height: 100, child: error)),
+        ),
+      );
+
+      expect(find.byType(Icon), findsNothing);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(tester.takeException(), isNull);
     });
   });
 }

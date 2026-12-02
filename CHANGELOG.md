@@ -1,3 +1,17 @@
+## 1.2.1
+
+### Changed
+
+* The package no longer imports `package:flutter/material.dart`, which Flutter deprecates in favour of
+  the standalone `material_ui` package. It now uses only the widgets layer, so it works with any design
+  system, needs no new dependency and keeps supporting the same Flutter versions. This clears the static
+  analysis infos that cost pana points.
+* The default placeholder is now a flat box tinted from the ambient icon colour (it follows light and dark
+  themes) instead of a Material spinner, and the default error icon is drawn by the package instead of
+  using a Material icon. Pass `placeholder` or `errorWidget` to use your own.
+* README examples import `package:flutter/widgets.dart`.
+* Removed the unused `uses-material-design` flag from the package's `pubspec.yaml`.
+
 ## 1.2.0
 
 ### Added

@@ -4,7 +4,7 @@
 /// WebAssembly (WASM) targets, fully bypassing native platform dependencies and 'dart:io'.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import 'default_widgets.dart';
 

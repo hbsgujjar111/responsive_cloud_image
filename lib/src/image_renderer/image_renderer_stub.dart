@@ -4,7 +4,7 @@
 /// image rendering. It is overridden at compile-time by conditional exports.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// The base stub interface for rendering a platform-specific image.
 ///

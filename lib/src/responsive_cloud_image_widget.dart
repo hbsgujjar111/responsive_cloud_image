@@ -4,7 +4,7 @@
 /// and triggers platform-specific image rendering with optimization parameters.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import 'cloud_provider.dart';
 import 'cloud_url_adapter.dart';
